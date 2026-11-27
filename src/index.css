@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes orbFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 26px, 0) scale(1.04);
+  }
+}
+
+.animate-step-enter {
+  animation: stepEnter 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-in {
+  animation: toastSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orb-1 {
+  animation: orbFloatSlow 16s ease-in-out infinite;
+}
+
+.animate-orb-2 {
+  animation: orbFloatReverse 20s ease-in-out infinite;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+.glass-canvas-bg {
+  background-color: #090B18;
+  background-image: radial-gradient(rgba(196, 181, 253, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.glass-canvas-light {
+  background-color: #F3F4FA;
+  background-image:
+    radial-gradient(at 15% 0%, rgba(167, 139, 250, 0.14) 0px, transparent 50%),
+    radial-gradient(at 85% 10%, rgba(125, 211, 252, 0.16) 0px, transparent 50%),
+    radial-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-surface-elevated {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(167, 139, 250, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+html:not(.dark) .glass-surface {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow:
+    0 10px 30px -8px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+html:not(.dark) .glass-surface-elevated {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow:
+    0 20px 45px -12px rgba(76, 29, 149, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+.glass-input {
+  background: rgba(9, 11, 24, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  transition: all 0.18s ease;
+}
+.glass-input::placeholder {
+  color: #71718A;
+}
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(167, 139, 250, 0.65);
+  background: rgba(17, 20, 38, 0.75);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.16);
+}
+
+html:not(.dark) .glass-input {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  color: #0F172A;
+}
+html:not(.dark) .glass-input::placeholder {
+  color: #94A3B8;
+}
+html:not(.dark) .glass-input:focus {
+  border-color: #7C3AED;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+}
+
+.btn-glow-primary {
+  background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 50%, #38BDF8 100%);
+  color: #090B18;
+  box-shadow:
+    0 8px 24px -4px rgba(167, 139, 250, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-glow-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 32px -2px rgba(167, 139, 250, 0.6),
+    0 0 20px rgba(125, 211, 252, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  filter: brightness(1.05);
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  header, footer, .no-print, .ambient-orbs {
+    display: none !important;
+  }
+
+  html, body, .glass-canvas-bg, .glass-canvas-light {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Force all white/light dark-mode text to crisp dark charcoal on paper */
+  .dark\:text-\[\#F8FAFC\],
+  .dark\:text-\[\#F8FAFC\]\/90,
+  [class*="dark:text-[#F8FAFC]"] {
+    color: #0f172a !important;
+  }
+
+  .dark\:text-\[\#A1A1B5\],
+  [class*="dark:text-[#A1A1B5]"] {
+    color: #475569 !important;
+  }
+
+  .dark\:text-\[\#C4B5FD\],
+  .dark\:text-\[\#7DD3FC\],
+  [class*="dark:text-[#C4B5FD]"],
+  [class*="dark:text-[#7DD3FC]"] {
+    color: #5b21b6 !important;
+  }
+
+  .dark\:text-\[\#6EE7B7\],
+  [class*="dark:text-[#6EE7B7]"] {
+    color: #047857 !important;
+  }
+
+  .dark\:text-\[\#FDA4AF\],
+  [class*="dark:text-[#FDA4AF]"] {
+    color: #be123c !important;
+  }
+
+  /* Make gradient Grand Total text solid dark violet so it never disappears */
+  .bg-clip-text {
+    -webkit-text-fill-color: #4c1d95 !important;
+    color: #4c1d95 !important;
+    background: none !important;
+  }
+
+  /* Clean white cards & light Grand Total box */
+  .glass-surface,
+  .glass-surface-elevated,
+  [class*="dark:bg-[#090B18]"] {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Light tint for badges/pills in print */
+  [class*="bg-violet-500/15"] {
+    background-color: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+  }
+  [class*="bg-emerald-500/15"] {
+    background-color: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+  }
+  [class*="bg-rose-500/15"] {
+    background-color: #ffe4e6 !important;
+    border-color: #fda4af !important;
+  }
+}
